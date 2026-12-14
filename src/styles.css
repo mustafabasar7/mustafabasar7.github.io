@@ -6973,7 +6973,7 @@ dialog.big-intro::backdrop {
 	overflow-x: hidden;
 	overflow-y: auto;
 	overscroll-behavior: contain;
-	padding: clamp(2.75rem, 7dvh, 4rem) clamp(1rem, 5vw, 4rem) clamp(1rem, 4dvh, 3rem);
+	padding: clamp(0.5rem, 2dvh, 1rem) clamp(1rem, 5vw, 4rem) clamp(1rem, 4dvh, 3rem);
 	border: 1px solid var(--line-strong);
 	border-radius: 1.5rem;
 	background: var(--surface);
@@ -6986,10 +6986,14 @@ dialog.big-intro::backdrop {
 	min-inline-size: 0;
 	margin: 0;
 }
+.big-intro-toolbar {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 0.5rem;
+}
 .big-intro-skip {
-	position: absolute;
-	inset-block-start: 0.25rem;
-	inset-inline-end: 0.5rem;
+	margin-inline-start: auto;
 	min-block-size: 2.75rem;
 	padding: 0 0.75rem;
 	border: 0;
@@ -7025,7 +7029,7 @@ dialog.big-intro::backdrop {
 	overflow-wrap: anywhere;
 }
 .big-intro-big {
-	font-size: clamp(2rem, min(11cqi, 12dvh), 5rem);
+	font-size: clamp(1.6rem, min(11cqi, 12dvh), 4rem);
 	font-weight: 900;
 	line-height: 1;
 	text-wrap: balance;
@@ -7189,7 +7193,6 @@ dialog.big-intro::backdrop {
 		padding-inline: 0.75rem;
 	}
 	.big-intro-title {
-		padding-inline: 2.5rem;
 		font-size: clamp(1.25rem, 8dvh, 2.25rem);
 	}
 	.big-intro-big {
@@ -7260,4 +7263,50 @@ dialog.big-intro::backdrop {
 	max-inline-size: 100%;
 	min-inline-size: 0;
 	overflow-wrap: anywhere;
+}
+
+/* Language switch (EN | TR) inside the card, top-left; language picker buttons reuse .big-intro-btn. */
+.big-intro-lang {
+	display: flex;
+	gap: 0.25rem;
+}
+.big-intro-lang button {
+	min-block-size: 2.25rem;
+	min-inline-size: 2.5rem;
+	padding: 0 0.5rem;
+	border: 1px solid var(--line-strong);
+	border-radius: 0.6rem;
+	background: none;
+	color: var(--muted);
+	font: inherit;
+	font-size: 0.85rem;
+	font-weight: 700;
+	cursor: pointer;
+}
+.big-intro-lang button.on {
+	border-color: var(--primary);
+	background: var(--primary);
+	color: #fff;
+}
+.big-intro-lang button:focus-visible,
+.big-intro-skip:focus-visible {
+	outline: 2px solid var(--accent);
+	outline-offset: 2px;
+}
+@media (max-height: 30rem) {
+	.big-intro-skip,
+	.big-intro-lang button {
+		min-block-size: 2rem;
+	}
+	.big-intro-toolbar {
+		margin-block-end: -0.25rem;
+	}
+}
+@media (max-width: 24rem) {
+	.big-intro-title {
+		font-size: clamp(1.5rem, min(0.9rem + 6cqi, 9dvh), 4.25rem);
+	}
+	.big-intro-card {
+		gap: clamp(0.4rem, 1.6dvh, 1.5rem);
+	}
 }
