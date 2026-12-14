@@ -6935,3 +6935,203 @@ textarea {
 	.tour-topbar-text { display: none; }
 	.tour-topbar-button { width: 36px; padding: 0; justify-content: center; }
 }
+
+/* Big intro: full-screen, huge text, step by step */
+.big-intro {
+	position: fixed;
+	inset: 0;
+	z-index: 10000;
+	display: grid;
+	place-items: center;
+	padding: 16px;
+	background: color-mix(in srgb, var(--bg) 88%, transparent);
+	backdrop-filter: blur(10px);
+}
+.big-intro-card {
+	position: relative;
+	width: min(980px, 100%);
+	max-height: 100%;
+	overflow: auto;
+	padding: clamp(28px, 6vw, 72px);
+	border: 1px solid var(--line-strong);
+	border-radius: 24px;
+	background: var(--surface);
+	box-shadow: var(--shadow-popover);
+	text-align: center;
+	display: grid;
+	gap: clamp(14px, 2.4vw, 26px);
+}
+.big-intro-skip {
+	position: absolute;
+	top: 16px;
+	right: 20px;
+	border: 0;
+	background: none;
+	color: var(--muted);
+	font-size: 16px;
+	cursor: pointer;
+}
+.big-intro-kicker {
+	color: var(--primary);
+	font-weight: 700;
+	font-size: clamp(14px, 2vw, 18px);
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+}
+.big-intro-title {
+	margin: 0;
+	font-size: clamp(36px, 7vw, 84px);
+	line-height: 1.04;
+	font-weight: 800;
+	color: var(--text);
+}
+.big-intro-text {
+	margin: 0 auto;
+	max-width: 30ch;
+	font-size: clamp(20px, 3vw, 34px);
+	line-height: 1.3;
+	color: var(--muted);
+}
+.big-intro-big {
+	font-size: clamp(44px, 9vw, 110px);
+	font-weight: 900;
+	line-height: 1;
+}
+.big-intro-big.ok {
+	color: var(--ok);
+}
+.big-intro-big.bad {
+	color: var(--bad);
+}
+.big-intro-chips {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	align-items: center;
+	gap: 10px;
+}
+.big-intro-chip-wrap {
+	display: inline-flex;
+	align-items: center;
+	gap: 10px;
+}
+.big-intro-sep {
+	font-size: clamp(28px, 5vw, 56px);
+	color: var(--placeholder);
+}
+.big-intro-chip {
+	padding: 0.35em 0.8em;
+	border-radius: 16px;
+	border: 2px solid var(--line-strong);
+	background: var(--surface-2);
+	font-size: clamp(22px, 4vw, 44px);
+	font-weight: 700;
+	color: var(--text);
+}
+.big-intro-chip.ok {
+	border-color: var(--ok);
+	background: var(--ok-bg);
+	color: var(--ok);
+}
+.big-intro-dots {
+	display: flex;
+	justify-content: center;
+	gap: 10px;
+}
+.big-intro-dots span {
+	width: 12px;
+	height: 12px;
+	border-radius: 50%;
+	background: var(--line-strong);
+}
+.big-intro-dots span.on {
+	background: var(--primary);
+	transform: scale(1.3);
+}
+.big-intro-actions {
+	display: flex;
+	justify-content: center;
+	gap: 14px;
+}
+.big-intro-btn {
+	min-width: 150px;
+	padding: 16px 32px;
+	border: 0;
+	border-radius: 14px;
+	background: var(--primary);
+	color: #fff;
+	font-size: clamp(18px, 2.4vw, 24px);
+	font-weight: 700;
+	cursor: pointer;
+}
+.big-intro-btn.ghost {
+	background: var(--surface-3);
+	color: var(--text);
+}
+.big-intro-btn:disabled {
+	opacity: 0.35;
+	cursor: default;
+}
+.big-intro-attack {
+	display: grid;
+	gap: 6px;
+	padding: 18px 22px;
+	border-radius: 16px;
+	background: var(--surface-2);
+	border: 2px dashed var(--line-strong);
+	text-align: left;
+	min-height: 5.5em;
+}
+.big-intro-attack-label {
+	font-size: 14px;
+	font-weight: 700;
+	color: var(--muted);
+	text-transform: uppercase;
+	letter-spacing: 0.08em;
+}
+.big-intro-attack-text {
+	font-family: var(--mono);
+	font-size: clamp(18px, 3vw, 30px);
+	color: var(--text);
+}
+.big-intro-caret {
+	animation: big-intro-blink 0.8s steps(1) infinite;
+}
+.big-intro-slam,
+.big-intro-fade {
+	opacity: 0;
+	transition: opacity 0.2s ease, transform 0.25s cubic-bezier(0.2, 1.6, 0.4, 1);
+}
+.big-intro-slam {
+	transform: scale(2.2);
+}
+.big-intro-slam.show,
+.big-intro-fade.show {
+	opacity: 1;
+	transform: none;
+}
+@keyframes big-intro-blink {
+	50% {
+		opacity: 0;
+	}
+}
+.big-intro-card {
+	overflow-x: hidden;
+	padding: clamp(20px, 5vh, 64px) clamp(20px, 5vw, 64px);
+	gap: clamp(10px, 2.2vh, 24px);
+}
+.big-intro-title {
+	font-size: clamp(32px, min(6.5vw, 9vh), 76px);
+}
+.big-intro-big {
+	font-size: clamp(40px, min(9vw, 13vh), 96px);
+}
+.big-intro-text {
+	font-size: clamp(18px, min(2.8vw, 4vh), 30px);
+}
+.big-intro-attack {
+	min-height: 0;
+	overflow-wrap: anywhere;
+}
+.big-intro-text{max-width:36ch;}
+.big-intro-card{padding-top:clamp(40px,7vh,64px);}

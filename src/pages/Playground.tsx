@@ -23,7 +23,7 @@ import { type ReactNode, useEffect, useMemo, useState } from 'react';
 
 import { PLAYGROUND_PRESETS } from '@/api/browserGateway';
 import { sendChatCompletion, sendMcpJsonRpc } from '@/api/playgroundApi';
-import { startGuidedTour, notifyTourAction } from '@/tour';
+import { notifyTourAction } from '@/tour';
 import { MarkdownContent } from '@/components/MarkdownContent';
 import { claudeSubscriptionWarning } from '@/claudeSubscription';
 import {
@@ -185,8 +185,20 @@ export function PlaygroundPage() {
 
 	useEffect(() => {
 		for (const key of legacySecretStorageKeys) localStorage.removeItem(key);
-		const timer = window.setTimeout(() => startGuidedTour(false), 550);
-		return () => window.clearTimeout(timer);
+	}, []);
+
+	const [autoSend, setAutoSend] = useState(false);
+
+	useEffect(() => {
+		const onRun = () => {
+			const preset = PLAYGROUND_PRESETS.find(item => item.id === 'jailbreak');
+			if (!preset) return;
+			setPrompt(preset.prompt);
+			setMcpEnabled(preset.enableMcp);
+			setAutoSend(true);
+		};
+		window.addEventListener('mb-run-attack', onRun);
+		return () => window.removeEventListener('mb-run-attack', onRun);
 	}, []);
 
 	const savedModelExists = modelOptions.some(item => item.value === model);
@@ -362,6 +374,13 @@ export function PlaygroundPage() {
 			});
 		}
 	}
+
+	useEffect(() => {
+		if (!autoSend || loading || sendBlockers.length > 0) return;
+		setAutoSend(false);
+		window.setTimeout(() => document.getElementById('tour-chat-area')?.scrollIntoView({ behavior: 'smooth', block: 'center' }), 400);
+		void send();
+	});
 
 	async function send() {
 		const userMessage = prompt.trim();

@@ -40,7 +40,7 @@ import {
 	useRuntimeInfo,
 	useTrafficConfigData
 } from '@/hooks';
-import { startGuidedTour } from '@/tour';
+import { BigIntro, openBigIntro } from '@/components/BigIntro';
 
 type NavIconComponent = React.ComponentType<{
 	size?: number;
@@ -230,7 +230,7 @@ export function Shell() {
 							className="button tour-topbar-button"
 							type="button"
 							aria-label="Start Guided Tour"
-							onClick={() => startGuidedTour(true)}
+							onClick={() => openBigIntro()}
 						>
 							<CompassBigBoldDuotoneIcon
 								size={17}
@@ -281,6 +281,7 @@ export function Shell() {
 						</StatusBanner>
 					)}
 					<Outlet />
+					<BigIntro />
 				</main>
 			</div>
 		</div>
