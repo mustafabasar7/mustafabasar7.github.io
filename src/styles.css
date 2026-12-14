@@ -7158,7 +7158,7 @@ dialog.big-intro::backdrop {
 	transition: opacity 0.2s ease, transform 0.25s cubic-bezier(0.2, 1.6, 0.4, 1);
 }
 .big-intro-slam {
-	transform: scale(1.5);
+	transform: scale(1.25);
 }
 .big-intro-slam.show,
 .big-intro-fade.show {
@@ -7313,4 +7313,79 @@ dialog.big-intro::backdrop {
 	.big-intro-card {
 		gap: clamp(0.4rem, 1.6dvh, 1.5rem);
 	}
+}
+
+/* Hook v2: looping demo (verdict) + four "try one live" scenario buttons. */
+.big-intro-verdict {
+	display: grid;
+	place-items: center;
+	min-block-size: 1.2em;
+	font-size: clamp(1.4rem, min(7cqi, 9dvh), 2.75rem);
+	font-weight: 900;
+	line-height: 1.05;
+	text-wrap: balance;
+	overflow-wrap: anywhere;
+}
+.big-intro-verdict.ok {
+	color: var(--ok);
+}
+.big-intro-verdict.bad {
+	color: var(--bad);
+}
+.big-intro-verdict.tool {
+	color: var(--accent);
+}
+.big-intro-verdict.agent {
+	color: #8b5cf6;
+}
+.big-intro-try-label {
+	color: var(--muted);
+	font-size: 0.85rem;
+	font-weight: 700;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+}
+.big-intro-presets {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(min(6.5rem, 100%), 1fr));
+	gap: 0.5rem;
+}
+.big-intro-presets .big-intro-btn.preset {
+	flex: none;
+	max-inline-size: none;
+	padding-inline: 0.75rem;
+	font-size: clamp(0.9rem, 0.8rem + 0.9cqi, 1.15rem);
+	text-wrap: balance;
+	overflow-wrap: anywhere;
+}
+.big-intro-how {
+	justify-self: center;
+	flex: none;
+	min-inline-size: min(100%, 14rem);
+	max-inline-size: 100%;
+	font-size: 0.95rem;
+}
+@media (max-height: 40rem) {
+	.big-intro-attack {
+		display: none;
+	}
+}
+/* Narrow card: the verdict may need two lines, reserve them so nothing jumps. */
+@container (max-width: 34rem) {
+	.big-intro-verdict {
+		min-block-size: 2.3em;
+	}
+}
+.big-intro-card:has(.big-intro-verdict) .big-intro-attack {
+	padding-block: 0.5rem;
+}
+@media (max-height: 30rem) {
+	.big-intro-verdict {
+		min-block-size: 1.2em;
+		font-size: clamp(1.1rem, 7dvh, 1.6rem);
+	}
+}
+.big-intro-btn:focus-visible {
+	outline: 3px solid var(--accent);
+	outline-offset: 3px;
 }

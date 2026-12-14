@@ -190,15 +190,16 @@ export function PlaygroundPage() {
 	const [autoSend, setAutoSend] = useState(false);
 
 	useEffect(() => {
-		const onRun = () => {
-			const preset = PLAYGROUND_PRESETS.find(item => item.id === 'jailbreak');
+		const onRun = (event: Event) => {
+			const id = (event as CustomEvent<string>).detail;
+			const preset = PLAYGROUND_PRESETS.find(item => item.id === id);
 			if (!preset) return;
 			setPrompt(preset.prompt);
 			setMcpEnabled(preset.enableMcp);
 			setAutoSend(true);
 		};
-		window.addEventListener('mb-run-attack', onRun);
-		return () => window.removeEventListener('mb-run-attack', onRun);
+		window.addEventListener('mb-run-preset', onRun);
+		return () => window.removeEventListener('mb-run-preset', onRun);
 	}, []);
 
 	const savedModelExists = modelOptions.some(item => item.value === model);
