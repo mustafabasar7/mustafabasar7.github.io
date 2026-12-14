@@ -7267,6 +7267,10 @@ dialog.big-intro::backdrop {
 
 /* Language switch (EN | TR) inside the card, top-left; language picker buttons reuse .big-intro-btn. */
 .big-intro-lang {
+	margin: 0;
+	padding: 0;
+	border: 0;
+	min-inline-size: 0;
 	display: flex;
 	gap: 0.25rem;
 }

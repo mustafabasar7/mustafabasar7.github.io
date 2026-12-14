@@ -175,7 +175,7 @@ function saveLang(lang: Lang) {
 
 function LangSwitch(props: { lang: Lang; onChange: (lang: Lang) => void }) {
 	return (
-		<div className="big-intro-lang" role="group" aria-label="Language / Dil">
+		<fieldset className="big-intro-lang" aria-label="Language / Dil">
 			{(["en", "tr"] as const).map((code) => (
 				<button
 					key={code}
@@ -188,7 +188,7 @@ function LangSwitch(props: { lang: Lang; onChange: (lang: Lang) => void }) {
 					{code.toUpperCase()}
 				</button>
 			))}
-		</div>
+		</fieldset>
 	);
 }
 
