@@ -7239,3 +7239,25 @@ dialog.big-intro::backdrop {
 		gap: 0.25rem;
 	}
 }
+
+/* Result column must never grow wider than the screen: long error JSON and step chips wrap instead. */
+#tour-chat-area {
+	grid-template-columns: minmax(0, 1fr);
+	min-inline-size: 0;
+}
+.playground-shell > * {
+	min-inline-size: 0;
+}
+.status-banner > div:nth-child(2) {
+	overflow-wrap: anywhere;
+}
+.playground-run-timeline,
+.mini-chat {
+	min-inline-size: 0;
+	max-inline-size: 100%;
+}
+.run-step {
+	max-inline-size: 100%;
+	min-inline-size: 0;
+	overflow-wrap: anywhere;
+}
