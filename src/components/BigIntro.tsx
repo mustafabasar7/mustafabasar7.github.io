@@ -52,9 +52,9 @@ const LONGEST_DEMO = DEMO_MESSAGES.attack;
 const COPY: Record<Lang, Copy> = {
 	en: {
 		hookKicker: "Mustafa Başar",
-		hookTitle: "AI playground",
+		hookTitle: "Try a real, working portfolio with a real LLM",
 		hookText:
-			"See A2A, MCP tool calls, guardrails, logs and more. Live, with a real LLM.",
+			"AI playground: A2A, MCP tool calls, guardrails, logs and more. Live.",
 		scenarios: [
 			{ msg: DEMO_MESSAGES.ask, verdict: "ALLOWED", tone: "ok" },
 			{ msg: DEMO_MESSAGES.attack, verdict: "403 BLOCKED", tone: "bad" },
@@ -121,9 +121,9 @@ const COPY: Record<Lang, Copy> = {
 	},
 	tr: {
 		hookKicker: "Mustafa Başar",
-		hookTitle: "Yapay zekâ oyun alanı",
+		hookTitle: "Gerçek bir LLM ile gerçek çalışan portfolio'yu deneyin",
 		hookText:
-			"A2A, MCP araç çağrıları, guardrail'ler, loglar ve daha fazlası. Gerçek bir LLM ile, canlı.",
+			"Yapay zekâ oyun alanı: A2A, MCP araç çağrıları, guardrail'ler, loglar ve daha fazlası. Canlı.",
 		scenarios: [
 			{ msg: DEMO_MESSAGES.ask, verdict: "İZİN VERİLDİ", tone: "ok" },
 			{ msg: DEMO_MESSAGES.attack, verdict: "403 ENGELLENDİ", tone: "bad" },
