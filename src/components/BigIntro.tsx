@@ -6,12 +6,12 @@ import {
 	useState,
 } from "react";
 
-const INTRO_STORAGE_KEY = "mb_big_intro_seen_v1";
+const INTRO_STORAGE_KEY = "mb_big_intro_seen_v2";
 const LANG_STORAGE_KEY = "mb_big_intro_lang_v1";
 const INTRO_EVENT = "mb-open-intro";
 
 type Lang = "en" | "tr";
-type Stage = "lang" | "hook" | "steps";
+type Stage = "hook" | "steps";
 
 type Step = {
 	kicker: string;
@@ -202,6 +202,14 @@ function readLang(): Lang | null {
 	}
 }
 
+// No saved choice yet: Turkish browsers get Turkish, everyone else gets English.
+function browserLang(): Lang {
+	const langs = navigator.languages?.length
+		? navigator.languages
+		: [navigator.language];
+	return langs[0]?.toLowerCase().startsWith("tr") ? "tr" : "en";
+}
+
 function saveLang(lang: Lang) {
 	try {
 		localStorage.setItem(LANG_STORAGE_KEY, lang);
@@ -226,45 +234,6 @@ function LangSwitch(props: { lang: Lang; onChange: (lang: Lang) => void }) {
 				</button>
 			))}
 		</fieldset>
-	);
-}
-
-function LangScreen(props: {
-	onPick: (lang: Lang) => void;
-	onSkip: () => void;
-}) {
-	return (
-		<div className="big-intro-card">
-			<div className="big-intro-toolbar">
-				<button className="big-intro-skip" type="button" onClick={props.onSkip}>
-					Skip · Atla
-				</button>
-			</div>
-			<h1 className="big-intro-title" id="big-intro-title">
-				<span lang="en">Choose your language</span>
-				<br />
-				<span lang="tr">Dilini seç</span>
-			</h1>
-			<div className="big-intro-actions">
-				<button
-					className="big-intro-btn"
-					type="button"
-					lang="en"
-					data-primary
-					onClick={() => props.onPick("en")}
-				>
-					English
-				</button>
-				<button
-					className="big-intro-btn"
-					type="button"
-					lang="tr"
-					onClick={() => props.onPick("tr")}
-				>
-					Türkçe
-				</button>
-			</div>
-		</div>
 	);
 }
 
@@ -385,8 +354,8 @@ export function BigIntro() {
 		const onOpen = () => {
 			const saved = readLang();
 			setIndex(0);
-			setLang(saved ?? "en");
-			setStage(saved ? "hook" : "lang");
+			setLang(saved ?? browserLang());
+			setStage("hook");
 			setOpen(true);
 		};
 		window.addEventListener(INTRO_EVENT, onOpen);
@@ -438,15 +407,7 @@ export function BigIntro() {
 					setIndex((value) => Math.max(value - 1, 0));
 			}}
 		>
-			{stage === "lang" ? (
-				<LangScreen
-					onPick={(picked) => {
-						chooseLang(picked);
-						setStage("hook");
-					}}
-					onSkip={close}
-				/>
-			) : stage === "hook" ? (
+			{stage === "hook" ? (
 				<HookScreen
 					copy={copy}
 					langSwitch={langSwitch}
